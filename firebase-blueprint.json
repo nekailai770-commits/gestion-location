@@ -1,0 +1,101 @@
+{
+  "entities": {
+    "client": {
+      "title": "Client",
+      "description": "Information about customers of the rental agency",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "CN (National Card Number) or unique ID" },
+        "nom": { "type": "string" },
+        "prenom": { "type": "string" },
+        "adresse": { "type": "string" },
+        "ville": { "type": "string" },
+        "codePostal": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "nom", "prenom", "email"]
+    },
+    "voiture": {
+      "title": "Voiture",
+      "description": "Details about a vehicle in the fleet",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Matricule (License Plate)" },
+        "type": { "type": "string", "description": "Model type" },
+        "couleur": { "type": "string" },
+        "moteur": { "type": "string" },
+        "age": { "type": "number" },
+        "prixParJour": { "type": "number" },
+        "categorieId": { "type": "string" },
+        "status": { "type": "string", "enum": ["disponible", "louee", "maintenance"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "type", "prixParJour", "categorieId", "status"]
+    },
+    "categorie": {
+      "title": "Catégorie",
+      "description": "Vehicle categories (e.g., SUV, Sedan, Luxury)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Category Code" },
+        "type": { "type": "string" }
+      },
+      "required": ["id", "type"]
+    },
+    "location": {
+      "title": "Location",
+      "description": "Rental transaction details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Rental reference" },
+        "voitureId": { "type": "string" },
+        "clientId": { "type": "string" },
+        "nombreJours": { "type": "number" },
+        "prixTotal": { "type": "number" },
+        "dateDebut": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["en_cours", "terminee", "annulee"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "voitureId", "clientId", "nombreJours", "prixTotal", "dateDebut", "status"]
+    },
+    "contrat": {
+      "title": "Contrat",
+      "description": "Legal contract documents linking clients to rentals",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Contract Number" },
+        "clientId": { "type": "string" },
+        "locationId": { "type": "string" },
+        "dateSignature": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "clientId", "locationId", "dateSignature"]
+    }
+  },
+  "firestore": {
+    "clients": {
+      "schema": { "$ref": "#/entities/client" },
+      "description": "Collection of clients"
+    },
+    "voitures": {
+      "schema": { "$ref": "#/entities/voiture" },
+      "description": "Collection of vehicles"
+    },
+    "categories": {
+      "schema": { "$ref": "#/entities/categorie" },
+      "description": "Collection of vehicle categories"
+    },
+    "locations": {
+      "schema": { "$ref": "#/entities/location" },
+      "description": "Collection of rental transactions"
+    },
+    "contrats": {
+      "schema": { "$ref": "#/entities/contrat" },
+      "description": "Collection of contracts"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Vroom - Car Rental Management",
+  "description": "A modern, professional car rental management system inspired by the IFT project, featuring client and fleet tracking, contract management, and a sleek dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
